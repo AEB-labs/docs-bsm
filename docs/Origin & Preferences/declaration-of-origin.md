@@ -171,16 +171,4 @@ The following is an excerpt of a possible response:
 }
 ```
 
-For example, check the response in JavaScript:
-
-```javascript
-const noFtaFound = (response.checkResult?.headChecks ?? []).some(headCheck =>
-  (headCheck.checks ?? []).some(check => check.identCode === "NO_FTA_FOUND")
-);
-
-if (noFtaFound) {
-  console.log("No suitable free trade agreement was found.");
-}
-```
-
 A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
