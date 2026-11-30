@@ -170,5 +170,16 @@ The following is an excerpt of a possible response:
   }
 }
 ```
+```xml
+<result>
+    <checkResult>
+        <headChecks>
+            <checks>
+                <identCode>NO_FTA_FOUND</identCode>
+            </checks>
+        </headChecks>
+    </checkResult>
+</result>
+```
 
 A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
