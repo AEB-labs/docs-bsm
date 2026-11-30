@@ -155,31 +155,67 @@ The "text"-element needs to be printed on the invoice document (or any other suf
 
 If no suitable free trade agreement (FTA) is found, the response can contain the check code `NO_FTA_FOUND` in `checkResult.headChecks[].checks[].identCode`. This can mean that no agreement applies to the source and destination countries or that no agreement covers the commodity codes. A declaration of origin cannot be issued in this case.
 
-The following is an excerpt of a possible response:
+The following illustrative responses show the full response structure. Values such as the signing indicator, translated text and protocol link depend on the request and configuration. The protocol link shown is a placeholder. Empty or null fields may be omitted in SOAP.
 
 ```json
 {
+  "hasErrors": false,
+  "hasOnlyRetryableErrors": false,
+  "hasWarnings": false,
+  "messages": [],
+  "text": null,
+  "isDeclarationOfOriginAllowed": false,
+  "isDeclarationOfOriginToSign": false,
+  "items": [],
   "checkResult": {
     "headChecks": [
       {
+        "headIdentCode": null,
         "checks": [
-          { "identCode": "NO_FTA_FOUND" }
+          {
+            "identCode": "NO_FTA_FOUND",
+            "text": [
+              {
+                "languageIso": "en",
+                "text": "No suitable FTA found"
+              }
+            ]
+          }
         ]
       }
-    ]
-  }
+    ],
+    "itemChecks": null
+  },
+  "linkToDeclOfOriginCheckLog": "https://example.com/doo/protocol/example"
 }
 ```
 ```xml
-<result>
-    <checkResult>
-        <headChecks>
-            <checks>
-                <identCode>NO_FTA_FOUND</identCode>
-            </checks>
-        </headChecks>
-    </checkResult>
-</result>
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+    <S:Body>
+        <ns2:getDeclarationOfOriginResponse xmlns:ns2="urn:de.aeb.xnsg.onpintegration.bf.declarationoforigin">
+            <result>
+                <hasErrors>false</hasErrors>
+                <hasOnlyRetryableErrors>false</hasOnlyRetryableErrors>
+                <hasWarnings>false</hasWarnings>
+                <isDeclarationOfOriginAllowed>false</isDeclarationOfOriginAllowed>
+                <isDeclarationOfOriginToSign>false</isDeclarationOfOriginToSign>
+                <checkResult>
+                    <headChecks>
+                        <checks>
+                            <identCode>NO_FTA_FOUND</identCode>
+                            <text>
+                                <languageIso>en</languageIso>
+                                <text>No suitable FTA found</text>
+                            </text>
+                        </checks>
+                    </headChecks>
+                </checkResult>
+                <linkToDeclOfOriginCheckLog>https://example.com/doo/protocol/example</linkToDeclOfOriginCheckLog>
+            </result>
+        </ns2:getDeclarationOfOriginResponse>
+    </S:Body>
+</S:Envelope>
 ```
 
 A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
