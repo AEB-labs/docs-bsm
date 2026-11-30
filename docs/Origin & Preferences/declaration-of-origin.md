@@ -149,4 +149,38 @@ ________________________________________ Emil
 </S:Envelope>
 ```
 
-The "text"-element needs to be printed on the invoice document (or any other sufficient document).  
+The "text"-element needs to be printed on the invoice document (or any other sufficient document).
+
+## No suitable free trade agreement found
+
+If no suitable free trade agreement (FTA) is found, the response can contain the check code `NO_FTA_FOUND` in `checkResult.headChecks[].checks[].identCode`. This can mean that no agreement applies to the source and destination countries or that no agreement covers the commodity codes. A declaration of origin cannot be issued in this case.
+
+The following is an excerpt of a possible response:
+
+```json
+{
+  "checkResult": {
+    "headChecks": [
+      {
+        "checks": [
+          { "identCode": "NO_FTA_FOUND" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+For example, check the response in JavaScript:
+
+```javascript
+const noFtaFound = (response.checkResult?.headChecks ?? []).some(headCheck =>
+  (headCheck.checks ?? []).some(check => check.identCode === "NO_FTA_FOUND")
+);
+
+if (noFtaFound) {
+  console.log("No suitable free trade agreement was found.");
+}
+```
+
+`checkResult` is available only in BSM versions that include this enhancement. A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
