@@ -183,4 +183,4 @@ if (noFtaFound) {
 }
 ```
 
-`checkResult` is available only in BSM versions that include this enhancement. A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
+A missing `checkResult` does not mean that an FTA was found. Other checks and translated messages can also be present in the response.
