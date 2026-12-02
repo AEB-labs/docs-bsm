@@ -53,7 +53,10 @@ If you require a declaration of origin on your invoice document, or need to veri
       "materialNoInternal": "M-11",
       "materialOrderItemReference": null,
       "factoryPrice": 1111,
-      "quantity": 1
+      "factoryPriceLotSize": 1,
+      "factoryPriceLotSizeUnit": "ST",
+      "quantity": 1,
+      "quantityUnit": "ST"
     }
   ]
 }
@@ -79,11 +82,14 @@ If you require a declaration of origin on your invoice document, or need to veri
                 <isInvoiceSigned>false</isInvoiceSigned>
                 <items>
                     <factoryPrice>1111.000</factoryPrice>
+                    <factoryPriceLotSize>1</factoryPriceLotSize>
+                    <factoryPriceLotSizeUnit>ST</factoryPriceLotSizeUnit>
                     <itemNo>000010</itemNo>
                     <materialNo>MAT</materialNo>
                     <materialNoInternal>MAT</materialNoInternal>
                     <materialOrderItemReference>4711_10</materialOrderItemReference>
                     <quantity>1.0000000</quantity>
+                    <quantityUnit>ST</quantityUnit>
                 </items>
                 <labelHost>Client: 400 Invoice: 90000138 Sales document category: U Invoice type: F5</labelHost>
                 <mainOrganizationalUnit>1010</mainOrganizationalUnit>
